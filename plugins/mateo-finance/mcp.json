@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mateo-finance": {
+      "type": "streamable-http",
+      "url": "https://app.mateofinance.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.mateofinance.com/oauth/authorize",
+            "tokenUrl": "https://app.mateofinance.com/oauth/token",
+            "registrationUrl": "https://app.mateofinance.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "finance.read",
+              "categories.write"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

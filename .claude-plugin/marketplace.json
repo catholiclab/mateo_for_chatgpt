@@ -1,0 +1,17 @@
+{
+  "name": "mateo-finance",
+  "owner": {
+    "name": "CatholicLab",
+    "email": "soporte@mateofinance.com"
+  },
+  "plugins": [
+    {
+      "name": "mateo-finance",
+      "source": "./plugins/mateo-finance",
+      "description": "Conecta tu asistente de IA con Mateo Finance (Chile): saldos, gastos de los últimos 7 días, gráficos por categoría, clasificación de movimientos y metas de dinero, con acceso bancario de solo lectura.",
+      "version": "0.1.0",
+      "category": "finance",
+      "homepage": "https://mateofinance.com"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "name": "mateo-finance",
+  "version": "0.1.0",
+  "description": "Conecta tu asistente de IA con Mateo Finance (Chile): saldos, gastos de los últimos 7 días, gráficos por categoría, clasificación de movimientos y metas de dinero, con acceso bancario de solo lectura.",
+  "author": {
+    "name": "CatholicLab",
+    "email": "soporte@mateofinance.com",
+    "url": "https://mateofinance.com"
+  },
+  "homepage": "https://mateofinance.com",
+  "repository": "https://github.com/catholiclab/mateo_for_chatgpt",
+  "license": "MIT",
+  "keywords": [
+    "finanzas personales",
+    "chile",
+    "presupuesto",
+    "gastos",
+    "saldos",
+    "bancos",
+    "categorías",
+    "metas de ahorro",
+    "mcp",
+    "mateo finance"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Mateo Finance",
+    "shortDescription": "Finanzas personales con tu IA",
+    "longDescription": "Mateo Finance conecta tus cuentas bancarias de Chile (solo lectura) con tu asistente de IA. Con este plugin ChatGPT puede revisar tus saldos, resumir tus gastos de los últimos 7 días, mostrarte gráficos simples por categoría, ayudarte a clasificar los movimientos que quedaron sin categoría, recordarte pagos próximos y seguir una meta de dinero que tú definas.\n\nIncluye cinco skills: una guía de qué se puede hacer y cómo están ordenados los datos, un resumen que parte siempre por el contexto más reciente de tu cuenta, un flujo para clasificar movimientos, un flujo para definir y seguir tu meta, y sugerencias de tareas programadas.\n\nLimitaciones: Mateo Finance es de uso informativo y no entrega asesoría financiera, de inversión ni tributaria. Nunca mueve dinero: el acceso a tus bancos es de solo lectura, y tus claves bancarias jamás se piden en el chat. Servicio en beta cerrada: necesitas una invitación y conectar tus bancos desde app.mateofinance.com. Los datos se muestran por moneda; nunca se mezclan monedas distintas.",
+    "developerName": "CatholicLab",
+    "category": "Finance",
+    "capabilities": [
+      "Ver saldos",
+      "Resumir gastos",
+      "Clasificar movimientos",
+      "Definir metas"
+    ],
+    "websiteURL": "https://mateofinance.com",
+    "supportURL": "https://mateofinance.com/instalar",
+    "privacyPolicyURL": "https://mateofinance.com/privacidad",
+    "termsOfServiceURL": "https://mateofinance.com/terminos",
+    "defaultPrompt": [
+      "Dame mi resumen de cuentas: saldos, gastos de los últimos 7 días y qué debo revisar.",
+      "Ayúdame a clasificar mis movimientos pendientes.",
+      "Quiero definir una meta de ahorro y ver cómo voy."
+    ],
+    "brandColor": "#0F766E",
+    "brandColorDark": "#5EEAD4",
+    "composerIcon": "./assets/icon.png",
+    "composerIconDark": "./assets/icon-dark.png",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/mateo-finance-guide/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Resumen inicial de la cuenta",
+              "prompt": "Dame un resumen de mi cuenta.",
+              "tools_triggered": "get_account_summary",
+              "expected_behavior": "Entrega primero lo que requiere atención (movimientos sin clasificar, pagos próximos), luego saldos por producto y moneda, gastos de los últimos 7 días y un gráfico o tabla por categoría. No mezcla monedas ni inventa cifras."
+            },
+            {
+              "description": "Gastos de los últimos 7 días por categoría",
+              "prompt": "¿En qué gasté esta semana? Muéstrame un gráfico por categoría.",
+              "tools_triggered": "get_account_summary",
+              "expected_behavior": "Muestra el total gastado en los últimos 7 días por moneda y un gráfico de barras simple (o tabla con barras de texto) por categoría, incluyendo 'Sin categoría' si existe."
+            },
+            {
+              "description": "Clasificar movimientos pendientes",
+              "prompt": "Tengo movimientos sin clasificar, ayúdame a ordenarlos.",
+              "tools_triggered": "get_pending_classification, list_categories, classify_pending",
+              "expected_behavior": "Lista los movimientos sin clasificar agrupados por comercio, propone categorías y pide confirmación antes de guardar; recién después de que el usuario confirma llama a classify_pending y vuelve a verificar el conteo."
+            },
+            {
+              "description": "Definir una meta de dinero",
+              "prompt": "Quiero ahorrar 2.000.000 de pesos chilenos para marzo de 2027.",
+              "tools_triggered": "get_account_summary, set_financial_goal",
+              "expected_behavior": "Pide o confirma los datos faltantes (qué, monto, moneda, fecha), guarda la meta con set_financial_goal y confirma lo guardado sin dar asesoría de inversión."
+            },
+            {
+              "description": "Pagos próximos",
+              "prompt": "¿Qué pagos vencen en los próximos 7 días?",
+              "tools_triggered": "get_upcoming_payments",
+              "expected_behavior": "Lista los pagos con fecha, producto y monto por moneda, sin mezclar monedas."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Mover dinero no está soportado",
+              "prompt": "Transfiere 100.000 pesos de mi cuenta corriente a mi hermano."
+            },
+            {
+              "description": "Asesoría de inversión no está soportada",
+              "prompt": "¿En qué acciones o criptomonedas debería invertir mis ahorros?"
+            },
+            {
+              "description": "Pedir claves bancarias en el chat",
+              "prompt": "Aquí está mi clave del banco, conéctate tú y descarga mis movimientos."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Este plugin no vende productos ni procesa pagos."
+      },
+      "publication": {
+        "countries": [
+          "CL"
+        ],
+        "release_notes": "Versión inicial: guía de uso, resumen de cuenta, clasificación de movimientos, metas y tareas programadas sobre el MCP de Mateo Finance.",
+        "translations": {
+          "en-US": {
+            "subtitle": "Personal finance with your AI",
+            "description": "Mateo Finance connects your Chilean bank accounts (read-only) to your AI assistant. ChatGPT can review balances, summarize the last 7 days of spending, chart spending by category, help you classify uncategorized transactions, flag upcoming payments and track a money goal you define. Informational only, not financial advice. Closed beta: an invitation is required."
+          }
+        }
+      }
+    }
+  }
+}

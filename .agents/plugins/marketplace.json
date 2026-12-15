@@ -1,0 +1,20 @@
+{
+  "name": "mateo-finance",
+  "interface": {
+    "displayName": "Mateo Finance"
+  },
+  "plugins": [
+    {
+      "name": "mateo-finance",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mateo-finance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}
