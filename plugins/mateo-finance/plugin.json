@@ -43,8 +43,8 @@
         "termsOfServiceURL": "https://mateofinance.com/terminos",
         "defaultPrompt": [
           "Dame mi resumen de cuentas: saldos, gastos de los últimos 7 días y qué debo revisar.",
-          "Ayúdame a clasificar mis movimientos pendientes.",
-          "Quiero definir una meta de ahorro y ver cómo voy."
+          "¿Cuánto llevo de ingreso real y gastos este mes en CLP, sin traspasos entre mis cuentas ni giros de línea?",
+          "¿Qué pagos vencen en los próximos 7 días y en qué categorías gasté más que el mes pasado?"
         ],
         "brandColor": "#0F766E",
         "brandColorDark": "#5EEAD4",
